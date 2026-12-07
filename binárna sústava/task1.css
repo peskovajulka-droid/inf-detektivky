@@ -1,0 +1,100 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 12px;
+    background: #e9e2d6;
+    font-family: Georgia, serif;
+}
+
+.worksheet {
+    position: relative;
+    width: min(100%, 1400px);
+    margin: 0 auto;
+    line-height: 0;
+}
+
+.worksheet-page {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.binary-grid {
+    position: absolute;
+    top: 54%;
+    left: 15%;
+    display: grid;
+    width: 50.5%;
+    height: 36.1%;
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 2px;
+    background: #77736d;
+}
+
+.binary-cell {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid #98948e;
+    border-radius: 0;
+    background: #fff;
+    color: #111;
+    font: 700 clamp(10px, 2.2vw, 35px) / 1 Georgia, serif;
+    cursor: pointer;
+}
+
+.binary-cell.is-one {
+    background: #12b9e9;
+}
+
+.binary-cell:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 3px solid #263f77;
+    outline-offset: -3px;
+}
+
+.back-button {
+    position: fixed;
+    z-index: 5;
+    top: 18px;
+    right: 18px;
+    padding: 11px 16px;
+    border: 2px solid #75462e;
+    border-radius: 8px;
+    background: #fffaf2;
+    color: #4a2e21;
+    font: 700 15px / 1.2 Georgia, serif;
+    text-decoration: none;
+    box-shadow: 0 3px 8px #35291f30;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+    background: #e9f7fc;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+
+    .binary-grid {
+        gap: 1px;
+        padding: 1px;
+    }
+
+    .back-button {
+        top: 9px;
+        right: 9px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8ddc9">
+  <title>Binariho prípad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">⌕</div>
+      <div><h1>Binariho prípad</h1></div>
+    </header>
+
+    <section class="map" aria-label="Mapa mestečka">
+      <svg class="paths" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M155 175 C240 260 320 325 445 340 S590 275 720 180 S790 310 735 400 S580 470 470 485 S285 440 220 505" />
+      </svg>
+      <button class="house start" data-house="start" aria-label="Začať pátranie – domček číslo 7">
+        <img src="images/7.png" alt="Domček číslo 7"><span class="house-label">Miesto činu · 7</span>
+      </button>
+      <button class="house h8" data-house="25" aria-label="Domček číslo 25"><img src="images/4.png" alt="Domček číslo 25"><span class="house-label">Hračkárstvo</span></button>
+      <button class="house h25" data-house="18" aria-label="Domček číslo 18"><img src="images/5.png" alt="Domček číslo 18"><span class="house-label">Zlatníctvo</span></button>
+      <button class="house h18" data-house="13" aria-label="Domček číslo 13"><img src="images/6.png" alt="Domček číslo 13"><span class="house-label">Posledná zastávka</span></button>
+      <button class="house h13" data-house="8" aria-label="Domček číslo 8"><img src="images/3.png" alt="Domček číslo 8"><span class="house-label">Obchod s mapami</span></button>
+      <button class="house h10" data-house="10" aria-label="Domček číslo 10"><img src="images/8.png" alt="Domček číslo 10"><span class="house-label">Pošta</span></button>
+      <img class="detective" src="images/detektiv.png" alt="Detektív Algor">
+    </section>
+  </main>
+
+  <dialog id="lock-dialog" class="lock-dialog">
+    <button class="close" type="button" aria-label="Zavrieť">×</button>
+    <div class="lock-icon" aria-hidden="true"><span class="shackle"></span><span class="lock-body"><i></i></span></div>
+    <p class="eyebrow">Zabezpečené miesto</p>
+    <h2 id="dialog-title">Domček</h2>
+    <p class="dialog-copy">Zadaj kód, ktorý si získal/a vyriešením predchádzajúcej úlohy.</p>
+    <form id="code-form">
+      <label for="code-input">Prístupový kód</label>
+      <input id="code-input" inputmode="numeric" autocomplete="off" placeholder="••••" maxlength="4" pattern="[0-9]{4}" required>
+      <button class="primary" type="submit">Odomknúť miesto <span>→</span></button>
+      <p class="error" id="code-error" aria-live="polite"></p>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

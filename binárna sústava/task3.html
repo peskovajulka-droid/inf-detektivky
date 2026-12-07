@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d2e8f4">
+  <title>Hračkárstvo – Binariho prípad</title>
+  <link rel="stylesheet" href="task1.css">
+  <style>
+    .cards-overlay {
+      position: absolute;
+      top: 59.25%;
+      left: 8.8%;
+      display: grid;
+      width: 50.9%;
+      height: 19.2%;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1%;
+    }
+
+    .playing-card {
+      min-width: 0;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .playing-card.is-selected {
+      border-color: #438c30;
+      background: rgb(81 174 46 / 68%);
+    }
+
+    .playing-card:focus-visible {
+      outline: 3px solid #263f77;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .playing-card {
+        border-radius: 7px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="worksheet" aria-label="Zadanie: Hračkárstvo">
+    <img class="worksheet-page" src="images/hrackarstvo-strana.png" alt="Zadanie v hračkárstve s piatimi kartičkami s hodnotami 16, 8, 4, 2 a 1">
+    <div class="cards-overlay" id="cards-overlay" aria-label="Vyber kartičky podľa kódu 01101"></div>
+  </main>
+
+  <a class="back-button" href="binarna_sústava_úvod.html">← Späť na mapu</a>
+  <script src="task3.js"></script>
+</body>
+</html>
